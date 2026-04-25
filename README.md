@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AUI Open Table
 
-## Getting Started
+AI-Powered Dinner Matching for Belonging. Built for the AUI Student Fulfilment Competition.
 
-First, run the development server:
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## The Pitch Demo Flow
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+For your final showcase on April 27, run the following sequence to wow the judges:
 
-## Learn More
+1. **Login (`/`)**: Show the clean, minimalist login designed specifically for `@aui.ma` emails.
+2. **Profile Setup (`/setup`)**: Explain how we gather data on year, major, language, and social style to make the AI match better.
+3. **Daily Opt-In (`/dashboard`)**: The core user action. Students pick 1 of 4 table types.
+4. **Match Reveal (`/match`)**: The "Wow" moment. The staggered animation, the custom AI prompt, the countdown timer. This is the moment you win the competition.
+5. **Reflection (`/reflection`)**: Quick 60-second feedback loop to prove this is a data-driven app.
+6. **Admin Dashboard (`/admin`)**: Shows real-time metrics (use password `aui2026`). Proves to Student Affairs that this is manageable.
 
-To learn more about Next.js, take a look at the following resources:
+## Supabase Setup (Optional for Demo)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+If you want to wire up the real database instead of using the demo mock flow:
+1. Create a Supabase project at [supabase.com](https://supabase.com).
+2. Copy the SQL from `supabase/schema.sql` and run it in the Supabase SQL Editor.
+3. Update `src/lib/supabase.ts` with your Supabase URL and Anon Key.
+4. Replace the `setTimeout` mock calls in the components with actual Supabase `insert` calls.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment to Vercel
 
-## Deploy on Vercel
+1. Push this repository to GitHub.
+2. Go to [Vercel](https://vercel.com/new).
+3. Import your GitHub repository.
+4. Vercel will automatically detect Next.js and build the project.
+5. Add any necessary Environment Variables (like Supabase or OpenAI keys if you implemented them).
+6. Click **Deploy**.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Good luck at the Final Showcase!
