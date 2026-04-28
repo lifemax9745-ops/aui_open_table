@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
-import { Users, TrendingUp, Activity, MessageSquare, Star, Map, AlertTriangle, BrainCircuit, MessageCircle } from "lucide-react";
+import { Users, TrendingUp, Activity, MessageSquare, Star, Map, AlertTriangle, BrainCircuit, MessageCircle, Send, Zap } from "lucide-react";
+
+import clsx from "clsx";
 
 // Seed Data for Charts
 const belongingData = [
@@ -42,33 +44,7 @@ const recentReflections = [
 ];
 
 export default function AdminDashboard() {
-  const [password, setPassword] = useState("");
-  const [auth, setAuth] = useState(false);
-
-  // Simple demo lock
-  if (!auth) {
-    return (
-      <div className="flex-1 flex items-center justify-center min-h-screen px-4 animate-fade-in">
-        <form 
-          onSubmit={(e) => { e.preventDefault(); if (password === "aui2026") setAuth(true); }}
-          className="bg-white/5 border border-white/10 p-8 rounded-3xl backdrop-blur-md w-full max-w-sm"
-        >
-          <h2 className="text-xl font-bold text-white mb-4 text-center">Student Affairs Login</h2>
-          <input 
-            type="password" 
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Admin Password"
-            className="w-full bg-navy/80 border border-white/20 rounded-xl px-4 py-3 text-white mb-4 focus:ring-2 focus:ring-orange focus:outline-none"
-          />
-          <button type="submit" className="w-full bg-orange text-white font-bold py-3 rounded-xl hover:bg-orange/90 transition-colors">
-            Access Dashboard
-          </button>
-          <p className="text-xs text-white/30 text-center mt-4">Hint: try aui2026</p>
-        </form>
-      </div>
-    );
-  }
+  const [emailSent, setEmailSent] = useState(false);
 
   return (
     <main className="min-h-screen bg-[#0f0f1a] p-4 md:p-8 animate-fade-in">
@@ -116,7 +92,7 @@ export default function AdminDashboard() {
           </h3>
           <p className="text-xs text-white/40 mb-6 relative z-10">Real-time isolation risk index based on opt-in density & dining hall absence over 7 days.</p>
           
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 relative z-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 relative z-10">
             {/* Building 4 */}
             <div className="bg-red-500/10 border border-red-500/20 rounded-xl p-4 relative overflow-hidden shadow-[0_0_20px_rgba(239,68,68,0.1)]">
               <div className="absolute top-0 right-0 p-3">
@@ -127,9 +103,23 @@ export default function AdminDashboard() {
               <div className="w-full bg-black/50 rounded-full h-1.5 mb-1">
                 <div className="bg-red-500 h-1.5 rounded-full w-[85%]" />
               </div>
-              <div className="text-[10px] text-white/40 uppercase tracking-widest mt-3 flex items-center">
-                <div className="w-1.5 h-1.5 bg-red-500 rounded-full mr-2 animate-ping" />
-                Triggering targeted nudges...
+              <div className="text-[10px] text-white/40 uppercase tracking-widest mt-3 flex flex-col space-y-2">
+                <div className="flex items-center">
+                  <div className="w-1.5 h-1.5 bg-red-500 rounded-full mr-2 animate-ping" />
+                  Triggering targeted nudges...
+                </div>
+                <button 
+                  onClick={() => setEmailSent(true)}
+                  disabled={emailSent}
+                  className={clsx(
+                    "w-full py-2 px-3 rounded-lg font-bold text-center transition-all",
+                    emailSent 
+                      ? "bg-green-500/20 text-green-400 border border-green-500/30" 
+                      : "bg-red-500/20 hover:bg-red-500/30 text-red-400 border border-red-500/30"
+                  )}
+                >
+                  {emailSent ? "Email Sent to RA" : "Send Email to RA"}
+                </button>
               </div>
             </div>
             

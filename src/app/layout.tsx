@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   title: "AUI Open Table",
   description: "AI-Powered Dinner Matching for Belonging",
   manifest: "/manifest.json",
+};
+
+export const viewport = {
   themeColor: "#1a1a2e",
 };
 
@@ -34,7 +37,7 @@ export default function RootLayout({
           <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-blue-900/20 blur-[120px] animate-[pulse_8s_ease-in-out_infinite]" />
           <div className="absolute bottom-[-20%] right-[-10%] w-[60%] h-[60%] rounded-full bg-orange/10 blur-[150px] animate-[pulse_10s_ease-in-out_infinite_reverse]" />
           <div className="absolute top-[20%] right-[20%] w-[30%] h-[30%] rounded-full bg-purple-900/10 blur-[100px] animate-[pulse_12s_ease-in-out_infinite]" />
-          <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 brightness-100 contrast-150 mix-blend-overlay"></div>
+          <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E')] opacity-20 brightness-100 contrast-150 mix-blend-overlay"></div>
         </div>
 
         <header className="sticky top-0 z-50 w-full border-b border-white/5 bg-[#05050a]/40 backdrop-blur-2xl supports-[backdrop-filter]:bg-[#05050a]/20">

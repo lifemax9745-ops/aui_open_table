@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Trophy, Network, Flame, Award, Crosshair, Users, Shield, Star, Zap } from "lucide-react";
+import { Trophy, Network, Flame, Award, Crosshair, Users, Shield, Star, Zap, ArrowLeft } from "lucide-react";
 
 export default function NetworkPage() {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<"stats" | "bounties">("stats");
 
   return (
@@ -15,6 +17,13 @@ export default function NetworkPage() {
 
       <div className="max-w-4xl mx-auto relative z-10 pt-4">
         <header className="mb-8">
+          <button 
+            onClick={() => router.push('/dashboard')}
+            className="flex items-center text-white/50 hover:text-white transition-colors mb-6 text-xs font-bold uppercase tracking-widest bg-white/5 px-4 py-2 w-fit rounded-xl border border-white/10"
+          >
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Back to Dashboard
+          </button>
           <h1 className="text-3xl md:text-4xl font-black tracking-tight mb-2">Your Neural Network</h1>
           <p className="text-white/50 font-medium">Track your connections, badges, and social ROI.</p>
         </header>
@@ -129,26 +138,30 @@ export default function NetworkPage() {
                 <h3 className="text-sm font-bold text-white/70 uppercase tracking-widest mb-2">Table Lineages</h3>
                 <p className="text-xs text-white/40 mb-6 font-medium">Impact ripple from tables you hosted.</p>
                 
-                <div className="flex items-center justify-center h-32 relative">
-                  <div className="w-full h-full flex items-center justify-center">
-                     <div className="relative flex items-center">
-                        {/* Parent Node */}
-                        <div className="w-12 h-12 rounded-full bg-orange/20 border border-orange text-orange flex items-center justify-center font-bold shadow-[0_0_15px_rgba(255,140,0,0.2)] z-10">You</div>
-                        {/* Connecting lines */}
-                        <div className="w-16 h-[1px] bg-gradient-to-r from-orange to-blue-500/50 absolute left-full top-1/2 -translate-y-1/2 -translate-x-4" />
-                        <div className="w-16 h-[1px] bg-gradient-to-r from-orange to-purple-500/50 absolute left-full top-1/2 -translate-y-[20px] -rotate-12 -translate-x-4" />
-                        <div className="w-16 h-[1px] bg-gradient-to-r from-orange to-green-500/50 absolute left-full top-1/2 translate-y-[20px] rotate-12 -translate-x-4" />
-                        
-                        {/* Child Nodes */}
-                        <div className="ml-12 flex flex-col space-y-2 z-10">
-                          <div className="w-8 h-8 rounded-full bg-purple-500/20 border border-purple-500/50 flex items-center justify-center text-xs">3</div>
-                          <div className="w-8 h-8 rounded-full bg-blue-500/20 border border-blue-500/50 flex items-center justify-center text-xs">8</div>
-                          <div className="w-8 h-8 rounded-full bg-green-500/20 border border-green-500/50 flex items-center justify-center text-xs">2</div>
-                        </div>
+                <div className="flex flex-col items-center justify-center mt-6">
+                   <div className="w-12 h-12 rounded-full bg-orange/20 border border-orange text-orange flex items-center justify-center font-bold shadow-[0_0_15px_rgba(255,140,0,0.2)] z-10 mb-2">You</div>
+                   
+                   <div className="w-[2px] h-4 bg-white/20" />
+                   
+                   <div className="flex items-start justify-center w-full max-w-[200px] relative">
+                     {/* Horizontal connector line */}
+                     <div className="absolute top-0 left-[16%] right-[16%] h-[2px] bg-white/20" />
+                     {/* Vertical stems and children */}
+                     <div className="flex-1 flex flex-col items-center">
+                        <div className="w-[2px] h-4 bg-white/20" />
+                        <div className="w-8 h-8 rounded-full bg-purple-500/20 border border-purple-500/50 flex items-center justify-center text-xs text-purple-300 font-bold">3</div>
                      </div>
-                  </div>
+                     <div className="flex-1 flex flex-col items-center">
+                        <div className="w-[2px] h-4 bg-white/20" />
+                        <div className="w-8 h-8 rounded-full bg-blue-500/20 border border-blue-500/50 flex items-center justify-center text-xs text-blue-300 font-bold">8</div>
+                     </div>
+                     <div className="flex-1 flex flex-col items-center">
+                        <div className="w-[2px] h-4 bg-white/20" />
+                        <div className="w-8 h-8 rounded-full bg-green-500/20 border border-green-500/50 flex items-center justify-center text-xs text-green-300 font-bold">2</div>
+                     </div>
+                   </div>
                 </div>
-                <div className="text-center mt-2">
+                <div className="text-center mt-6">
                   <span className="text-2xl font-black text-white">13</span>
                   <p className="text-xs text-white/50 font-medium">Total connections spawned from your discussions.</p>
                 </div>

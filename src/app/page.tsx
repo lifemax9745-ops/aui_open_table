@@ -26,7 +26,9 @@ export default function LoginPage() {
     <main className="flex-1 flex flex-col items-center justify-center px-4 py-12 text-center relative overflow-hidden">
       
       {/* Dynamic Background Elements */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-orange/20 rounded-full blur-[120px] -z-10 mix-blend-screen opacity-50" />
+      <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-orange/20 rounded-full blur-[120px] mix-blend-screen opacity-50" />
+      </div>
       
       <motion.div
         initial={{ opacity: 0, scale: 0.8 }}

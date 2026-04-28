@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { User, MapPin, Sparkles, CheckCircle2, MessageSquare, Lock, Unlock, Network, UserPlus, HeartHandshake, Check, Flame, AlertOctagon, Zap, Star, Trophy } from "lucide-react";
+import { useState, useEffect } from "react";
+import { User, MapPin, Sparkles, CheckCircle2, MessageSquare, Lock, Unlock, Network, UserPlus, HeartHandshake, Check, Flame, AlertOctagon, Zap, Star, Trophy, Clock } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import clsx from "clsx";
 import { useRouter } from "next/navigation";
@@ -53,7 +53,9 @@ export default function MatchRevealPage() {
     <main className="flex-1 flex flex-col items-center justify-center px-4 py-12 text-center overflow-hidden relative">
       
       {/* Dynamic Background */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px] bg-gradient-to-br from-orange/20 to-purple-600/20 rounded-full blur-[150px] -z-10 mix-blend-screen opacity-50 animate-[spin_20s_linear_infinite]" />
+      <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px] bg-gradient-to-br from-orange/20 to-purple-600/20 rounded-full blur-[150px] mix-blend-screen opacity-50 animate-[spin_20s_linear_infinite]" />
+      </div>
 
       <AnimatePresence mode="wait">
         {stage === "scanning" && (

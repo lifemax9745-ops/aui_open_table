@@ -201,56 +201,68 @@ export default function DashboardPage() {
 
   return (
     <main className="flex-1 flex flex-col px-4 sm:px-6 py-12 max-w-6xl mx-auto w-full pb-32">
-      {/* Top Nav for Demo Navigation */}
-      <div className="w-full flex justify-end items-center mb-8 space-x-3">
-        <button onClick={() => router.push('/network')} className="flex items-center px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl transition-colors text-xs font-bold text-white uppercase tracking-widest">
-          <User className="w-4 h-4 mr-2 text-purple-400" />
-          Profile & Badges
+      {/* Premium Profile Action */}
+      <div className="w-full flex justify-end items-center mb-8">
+        <button 
+          onClick={() => router.push('/network')} 
+          className="flex items-center justify-center w-10 h-10 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition-colors relative group shadow-[0_0_15px_rgba(255,255,255,0.05)]"
+        >
+          <User className="w-5 h-5 text-white/70 group-hover:text-white transition-colors" />
+          <div className="absolute top-0 right-0 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-[#05050a] animate-pulse" />
         </button>
       </div>
-
       <motion.header 
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
-        className="mb-12 text-center"
+        className="mb-8 text-center"
       >
-        <div className="flex flex-col sm:flex-row items-center justify-center space-y-3 sm:space-y-0 sm:space-x-3 mb-6">
-          <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-bold uppercase tracking-widest text-orange shadow-[0_0_20px_rgba(255,140,0,0.15)]">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>AUI Spring Pilot</span>
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
+          <div className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[10px] font-bold uppercase tracking-widest text-white">
+            <Sparkles className="w-3 h-3 text-orange" />
+            <span>AUI Pilot</span>
           </div>
-          <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-green-500/10 border border-green-500/20 text-xs font-bold uppercase tracking-widest text-green-400">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Trust Score: 100%</span>
+          <div className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-orange/10 border border-orange/20 text-[10px] font-bold uppercase tracking-widest text-orange cursor-pointer hover:bg-orange/20 transition-colors">
+            <Flame className="w-3 h-3" />
+            <span>450 Points</span>
           </div>
-          <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-orange/10 border border-orange/20 text-xs font-bold uppercase tracking-widest text-orange group cursor-pointer hover:bg-orange/20 transition-colors">
-            <Flame className="w-3.5 h-3.5 group-hover:animate-bounce" />
+          <div className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-orange/10 border border-orange/20 text-[10px] font-bold uppercase tracking-widest text-orange cursor-pointer hover:bg-orange/20 transition-colors">
+            <Flame className="w-3 h-3" />
             <span>45 Day Streak</span>
-            <span className="bg-orange text-black px-2 py-0.5 rounded-full text-[10px] ml-2">Buy Freeze</span>
+          </div>
+          <div className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-green-500/10 border border-green-500/20 text-[10px] font-bold uppercase tracking-widest text-green-400">
+            <ShieldCheck className="w-3 h-3" />
+            <span>100% Trust</span>
           </div>
         </div>
-        <h1 className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-white/40 mb-4 tracking-tighter">
+        <h1 className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-white/40 mb-2 tracking-tighter">
           Tonight&apos;s Dinner
         </h1>
-        <p className="text-lg text-white/50 font-medium mb-8">Opt-in closes at 4:00 PM. Matches sent at 5:00 PM.</p>
+        <p className="text-sm text-white/50 font-medium">Opt-in closes at 4:00 PM. Matches sent at 5:00 PM.</p>
       </motion.header>
 
       {/* Main Navigation Tabs */}
       <div className="flex justify-center mb-12 relative z-20">
-        <div className="flex bg-white/5 p-1.5 rounded-2xl border border-white/10 backdrop-blur-xl">
-          {["Map", "Activity", "Network"].map(tab => (
+        <div className="flex w-full md:w-auto bg-white/5 p-1.5 rounded-2xl border border-white/10 backdrop-blur-xl overflow-x-auto [&::-webkit-scrollbar]:hidden [scrollbar-width:none] snap-x">
+          {["Map", "Activity", "Network", "Wrapped"].map(tab => (
             <button
               key={tab}
               type="button"
-              onClick={() => setMainTab(tab)}
+              onClick={() => {
+                if (tab === "Wrapped") {
+                  router.push("/wrapped");
+                } else {
+                  setMainTab(tab);
+                }
+              }}
               className={clsx(
-                "px-8 py-3 rounded-xl text-sm font-bold transition-all",
+                "px-6 md:px-8 py-3 rounded-xl text-sm font-bold transition-all whitespace-nowrap snap-center md:snap-align-none flex-1 md:flex-none text-center",
                 mainTab === tab 
-                  ? "bg-white text-black shadow-lg" 
+                  ? tab === "Wrapped" ? "bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 text-white shadow-lg" : "bg-white text-black shadow-lg" 
                   : "text-white/50 hover:text-white hover:bg-white/5"
               )}
             >
+              {tab === "Wrapped" && <Sparkles className="w-3 h-3 inline-block mr-1.5 mb-0.5 animate-pulse" />}
               {tab}
             </button>
           ))}
@@ -265,28 +277,6 @@ export default function DashboardPage() {
             <div className="flex items-center">
               <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-sm font-bold text-white mr-3 border border-white/10">1</div>
               <h2 className="text-2xl font-bold text-white tracking-tight">Choose your table type</h2>
-            </div>
-            
-            {/* Category Tabs */}
-            <div className="flex bg-white/5 p-1 rounded-xl border border-white/10 w-fit">
-              {["All", "Social", "Academic", "Deep", "Events"].map(cat => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => {
-                    setActiveCategory(cat);
-                    setSelectedTable(null);
-                  }}
-                  className={clsx(
-                    "px-4 py-1.5 rounded-lg text-xs font-bold transition-all",
-                    activeCategory === cat 
-                      ? "bg-white text-black shadow-md" 
-                      : "text-white/50 hover:text-white hover:bg-white/5"
-                  )}
-                >
-                  {cat}
-                </button>
-              ))}
             </div>
           </div>
           
@@ -430,7 +420,7 @@ export default function DashboardPage() {
                   <Clock className="w-4 h-4 mr-2 text-orange" />
                   Time Window
                 </label>
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {['Early (6-7)', 'Mid (7-8)', 'Late (8-9)'].map((time) => (
                     <label key={time} className="cursor-pointer text-center relative group">
                       <input type="radio" name="time" value={time} className="peer sr-only" required />
@@ -448,7 +438,7 @@ export default function DashboardPage() {
                   <Globe className="w-4 h-4 mr-2 text-cyan-400" />
                   Table Language
                 </label>
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {['English', 'French', 'Darija'].map((lang) => (
                     <label key={lang} className="cursor-pointer text-center relative group">
                       <input type="radio" name="lang" value={lang} className="peer sr-only" required />
@@ -522,7 +512,7 @@ export default function DashboardPage() {
               <span className="text-[10px] uppercase font-bold tracking-widest text-white/30 border border-white/10 px-2 py-1 rounded-full">Modes rotate weekly</span>
             </div>
             
-            <div className="flex overflow-x-auto pb-4 gap-4 scrollbar-hide snap-x">
+            <div className="flex overflow-x-auto pb-4 gap-4 [&::-webkit-scrollbar]:hidden [scrollbar-width:none] snap-x">
               {TABLE_TYPES.filter(t => !LIVE_TABLES.map(l => l.typeId).includes(t.id)).map(type => {
                 const Icon = type.icon;
                 return (
