@@ -17,6 +17,7 @@ export default function SetupPage() {
   const [interests, setInterests] = useState<string[]>([]);
   const [dietary, setDietary] = useState<string[]>([]);
   const [languages, setLanguages] = useState<string[]>(["English"]);
+  const [womenOnly, setWomenOnly] = useState(false);
 
   const handleNext = () => setStep((s) => Math.min(s + 1, 5));
   const handlePrev = () => setStep((s) => Math.max(s - 1, 1));
@@ -245,7 +246,7 @@ export default function SetupPage() {
                     <h2 className="text-2xl md:text-4xl font-black text-white mb-2 tracking-tighter">Final details</h2>
                     <p className="text-white/50 text-sm">Any dietary restrictions for routing?</p>
                   </div>
-                  <div className="flex flex-wrap justify-center gap-2 mb-8">
+                  <div className="flex flex-wrap justify-center gap-2 mb-6">
                     {allDietary.map((diet) => {
                       const isSelected = dietary.includes(diet);
                       return (
@@ -264,6 +265,19 @@ export default function SetupPage() {
                         </button>
                       );
                     })}
+                  </div>
+
+                  <div className="p-4 bg-purple-500/10 border border-purple-500/20 rounded-2xl mb-8">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h4 className="text-sm font-bold text-white">Women-Only Tables</h4>
+                        <p className="text-[10px] text-white/40 uppercase tracking-widest">For safety & comfort</p>
+                      </div>
+                      <label className="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" className="sr-only peer" checked={womenOnly} onChange={() => setWomenOnly(!womenOnly)} />
+                        <div className="w-11 h-6 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-600"></div>
+                      </label>
+                    </div>
                   </div>
                   
                   <div className="pt-4">

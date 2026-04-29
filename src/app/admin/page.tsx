@@ -38,7 +38,7 @@ const sentimentData = [
 ];
 
 const recentReflections = [
-  { name: "Ahmed", text: "Met 3 people I've seen around Bldg 4 but never spoke to. Great prompt.", rating: 5, table: "Connect" },
+  { name: "Ahmed", text: "Met 3 people I've seen around Bldg 24 but never spoke to. Great prompt.", rating: 5, table: "Connect" },
   { name: "Fatima", text: "The dilemma debate got heated but it was really respectful. Good food for thought.", rating: 4, table: "Dilemma" },
   { name: "Sami", text: "We ended up planning a weekend tutoring session for local kids in Ifrane. Sitting again tomorrow.", rating: 5, table: "Give-Back" },
 ];
@@ -98,7 +98,7 @@ export default function AdminDashboard() {
               <div className="absolute top-0 right-0 p-3">
                 <AlertTriangle className="w-5 h-5 text-red-400 animate-pulse" />
               </div>
-              <div className="text-sm font-bold text-white mb-1">Building 4 (Freshmen)</div>
+              <div className="text-sm font-bold text-white mb-1">Building 24 (Freshmen)</div>
               <div className="text-2xl font-black text-red-400 mb-2">High Risk</div>
               <div className="w-full bg-black/50 rounded-full h-1.5 mb-1">
                 <div className="bg-red-500 h-1.5 rounded-full w-[85%]" />
@@ -125,7 +125,7 @@ export default function AdminDashboard() {
             
             {/* Building 8 */}
             <div className="bg-orange/10 border border-orange/20 rounded-xl p-4">
-              <div className="text-sm font-bold text-white mb-1">Building 8</div>
+              <div className="text-sm font-bold text-white mb-1">Building 32</div>
               <div className="text-xl font-black text-orange mb-2">Elevated</div>
               <div className="w-full bg-black/50 rounded-full h-1.5">
                 <div className="bg-orange h-1.5 rounded-full w-[60%]" />
@@ -273,7 +273,7 @@ export default function AdminDashboard() {
             <div className="mt-4 p-3 bg-purple-500/10 border border-purple-500/20 rounded-xl relative z-10">
               <p className="text-[10px] text-purple-300 font-bold uppercase tracking-widest mb-1">AI Executive Summary</p>
               <p className="text-xs text-white/70 leading-relaxed italic">
-                "Students are highly engaged with new social connections, but 'Academic Stress' mentions spiked 40% in SBA tables. Recommend deploying 'Decompression Tables' near Building 8."
+                "Students are highly engaged with new social connections, but 'Academic Stress' mentions spiked 40% in SBA tables. Recommend deploying 'Decompression Tables' near Building 32."
               </p>
             </div>
           </div>
